@@ -1,0 +1,14 @@
+package com.yieldmethod.demo1;
+
+public class Demo implements Runnable{
+
+	@Override
+	public void run() {
+		for(int i=21;i<=30;i++) {
+			System.out.println(i);
+			
+		}
+		
+	}
+
+}

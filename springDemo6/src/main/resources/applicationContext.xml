@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- <context:component-scan base-package="com.in28minutes.spring.basics"/> -->
+    
+    <bean id="Pro1" class="springdemo.demo.entity.Product">
+    	<constructor-arg value ="101"></constructor-arg>
+    	<constructor-arg value ="10000"></constructor-arg>
+    	<constructor-arg value ="Smartphone"></constructor-arg>
+    	<constructor-arg value ="This is Smartphone"></constructor-arg>	
+    </bean>
+    
+     <bean id="Pro2" class="springdemo.demo.entity.Product">
+    	<constructor-arg value ="102"></constructor-arg>
+    	<constructor-arg value ="15000"></constructor-arg>
+    	<constructor-arg value ="Cooler"></constructor-arg>
+    	<constructor-arg value ="This is Cooler"></constructor-arg>	
+    </bean>
+    
+     <bean id="Pro3" class="springdemo.demo.entity.Product">
+    	<constructor-arg value ="103"></constructor-arg>
+    	<constructor-arg value ="25000"></constructor-arg>
+    	<constructor-arg value ="TV"></constructor-arg>
+    	<constructor-arg value ="This is TV"></constructor-arg>	
+    </bean>
+    
+     <bean id="Pro4" class="springdemo.demo.entity.Product">
+    	<constructor-arg value ="104"></constructor-arg>
+    	<constructor-arg value ="60000"></constructor-arg>
+    	<constructor-arg value ="AC"></constructor-arg>
+    	<constructor-arg value ="This is AC"></constructor-arg>	
+    </bean>
+    
+    
+    
+    <bean id ="cate1" class = "springdemo.demo.entity.Category">
+    	<property name ="cid" value = "21"></property>
+    	<property name ="name" value = "Electronics"></property>
+    	<property name ="products">
+    		<set>
+    		   	<ref bean = "Pro1"/>
+    			<ref bean = "Pro2"/>
+    			<ref bean = "Pro3"/>
+    			<ref bean = "Pro4"/>
+    		</set>
+    		
+    	</property>
+    </bean>
+    
+    </beans>

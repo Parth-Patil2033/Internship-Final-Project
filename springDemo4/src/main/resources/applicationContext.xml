@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- <context:component-scan base-package="com.in28minutes.spring.basics"/> -->
+
+    <bean id="a1" class="springdemo.demo.entity.Address">
+        <constructor-arg value="123"></constructor-arg>
+        <constructor-arg value="A"></constructor-arg>
+        <constructor-arg value="Karad"></constructor-arg>
+        <constructor-arg value="415113"></constructor-arg>
+        
+    </bean>
+    
+      <bean id="a2" class="springdemo.demo.entity.Address">
+        <constructor-arg value="107"></constructor-arg>
+        <constructor-arg value="B"></constructor-arg>
+        <constructor-arg value="Satara"></constructor-arg>
+        <constructor-arg value="415120"></constructor-arg>
+        
+    </bean>
+    
+    
+      <bean id="a3" class="springdemo.demo.entity.Address">
+        <constructor-arg value="111"></constructor-arg>
+        <constructor-arg value="M"></constructor-arg>
+        <constructor-arg value="Pune"></constructor-arg>
+        <constructor-arg value="415152"></constructor-arg>
+        
+    </bean>
+    
+     <bean id="a4" class="springdemo.demo.entity.Address">
+        <constructor-arg value="50"></constructor-arg>
+        <constructor-arg value="W"></constructor-arg>
+        <constructor-arg value="Pune"></constructor-arg>
+        <constructor-arg value="415123"></constructor-arg>
+        
+        </bean>
+        
+        <bean id="a5" class="springdemo.demo.entity.Address">
+        <constructor-arg value="51"></constructor-arg>
+        <constructor-arg value="M"></constructor-arg>
+        <constructor-arg value="Karad"></constructor-arg>
+        <constructor-arg value="415602"></constructor-arg>
+        </bean>
+        
+        <bean id="a6" class="springdemo.demo.entity.Address">
+        <constructor-arg value="63"></constructor-arg>
+        <constructor-arg value="O"></constructor-arg>
+        <constructor-arg value="Satara"></constructor-arg>
+        <constructor-arg value="415412"></constructor-arg>
+        
+    </bean>
+    
+    <bean id="a7" class="springdemo.demo.entity.Address">
+        <constructor-arg value="75"></constructor-arg>
+        <constructor-arg value="K"></constructor-arg>
+        <constructor-arg value="Mumbai"></constructor-arg>
+        <constructor-arg value="415523"></constructor-arg>
+        
+    </bean>
+    
+		<bean name = "emp1" class="springdemo.demo.entity.Employee">
+		<property name="id" value="101"></property>
+		<property name="name" value="Max"></property>
+		<property name="address">
+			<ref bean="a1"/>
+		</property>	
+		<property name="salary" value="12000"></property>
+    
+    </bean>
+    
+    <bean name = "emp2" class="springdemo.demo.entity.Employee">
+		<property name="id" value="102"></property>
+		<property name="name" value="John"></property>
+		<property name="address">
+			<ref bean="a2"/>
+		</property>	
+		<property name="salary" value="15000"></property>
+    
+    </bean>
+    
+    <bean name = "emp3" class="springdemo.demo.entity.Employee">
+		<property name="id" value="103"></property>
+		<property name="name" value="Tim"></property>
+		<property name="address">
+			<ref bean="a3"/>
+		</property>	
+		<property name="salary" value="19000"></property>
+		</bean>
+    
+    <bean name = "dep1" class="springdemo.demo.entity.Dept">
+		<property name="did" value="222"></property>
+		<property name="name" value="CSE"></property>
+		<property name="employees">
+		<list>
+			<ref bean="emp1"/>
+			<ref bean="emp2"/>
+		</list>
+			
+		</property>	
+    
+    </bean>
+    
+     <bean name = "dep2" class="springdemo.demo.entity.Dept">
+		<property name="did" value="222"></property>
+		<property name="name" value="AI"></property>
+		<property name="employees">
+		<list>
+			<ref bean="emp3"/>
+		</list>
+			
+		</property>	
+    
+    </bean>
+    
+     <bean name = "CEO1" class="springdemo.demo.entity.CEO">
+		<property name="id" value="10"></property>
+		<property name="name" value="Ramesh"></property>
+		<property name="salary" value="100000"></property>
+		<property name="address">
+			<ref bean="a4"/>
+		</property>	
+		</bean>
+		
+	 <bean name = "CEO2" class="springdemo.demo.entity.CEO">
+		<property name="id" value="20"></property>
+		<property name="name" value="Suresh"></property>
+		<property name="salary" value="90000"></property>
+		<property name="address">
+			<ref bean="a5"/>
+		</property>	
+		
+    </bean>
+    
+     <bean name = "org1" class="springdemo.demo.entity.Org">
+		<property name="regno" value="1"></property>
+		<property name="name" value="WIPRO"></property>
+		<property name="addresses">
+			<ref bean="a6"/>
+		</property>	
+		<property name="Depts">
+		<list>
+			<ref bean="dep1"/>
+			
+			
+		</list>
+		</property>
+		<property name="ceo">
+        <ref bean="CEO1"/>
+    </property>
+    </bean>
+    
+     <bean name = "org2" class="springdemo.demo.entity.Org">
+		<property name="regno" value="2"></property>
+		<property name="name" value="TCS"></property>
+		<property name="addresses">
+			<ref bean="a7"/>
+		</property>	
+		<property name="Depts">
+		<list>
+			
+			<ref bean="dep2"/>
+			
+		</list>
+		</property>
+		<property name="ceo">
+		<ref bean="CEO2"/> 
+    </property>
+    </bean>
+     
+
+</beans>

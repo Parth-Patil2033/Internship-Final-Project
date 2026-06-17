@@ -1,0 +1,42 @@
+package demojava30.demoHibernate30.entity;
+
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.OneToOne;
+
+@Entity
+public class Upi {
+	@Id
+	private int uid;
+	private float amount;
+	@OneToOne
+	private User user;
+	public Upi() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+	public int getUid() {
+		return uid;
+	}
+	public void setUid(int uid) {
+		this.uid = uid;
+	}
+	public float getAmount() {
+		return amount;
+	}
+	public void setAmount(float amount) {
+		this.amount = amount;
+	}
+	public User getUser() {
+		return user;
+	}
+	public void setUser(User user) {
+		this.user = user;
+	}
+	@Override
+	public String toString() {
+		return "Upi [uid=" + uid + ", amount=" + amount + ", user=" + user + "]";
+	}
+	
+	
+}

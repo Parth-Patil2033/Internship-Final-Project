@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+	xsi:schemaLocation="
+http://www.springframework.org/schema/beans
+https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="role1" class="springDemo.demo.entity.Role">
+
+		<property name="rid" value="101" />
+		<property name="name" value="ADMIN" />
+
+	</bean>
+
+	<bean id="town1" class="springDemo.demo.entity.Town">
+
+		<property name="tid" value="1" />
+		<property name="name" value="Karad" />
+
+	</bean>
+
+	<bean id="taluka1" class="springDemo.demo.entity.Taluka">
+
+		<property name="tid" value="1" />
+		<property name="name" value="Karad" />
+
+	</bean>
+
+	<bean id="district1" class="springDemo.demo.entity.District">
+
+		<property name="did" value="1" />
+		<property name="name" value="Satara" />
+
+	</bean>
+
+	<bean id="state1" class="springDemo.demo.entity.State">
+
+		<property name="sid" value="1" />
+		<property name="name" value="Maharashtra" />
+
+	</bean>
+
+	<bean id="country1" class="springDemo.demo.entity.Country">
+
+		<property name="cid" value="1" />
+		<property name="name" value="India" />
+
+	</bean>
+
+	<bean id="address1" class="springDemo.demo.entity.Address">
+
+		<property name="flatno" value="11" ></property>
+		<property name="area" value="Satara" ></property>
+		<property name="pincode" value="415001" ></property>
+
+		<property name="town" ref="town1" ></property>
+		<property name="taluka" ref="taluka1" ></property>
+		<property name="district" ref="district1" ></property>
+		<property name="state" ref="state1" ></property>
+		<property name="country" ref="country1" ></property>
+
+	</bean>
+
+	<bean id="address2" class="springDemo.demo.entity.Address">
+
+		<property name="flatno" value="22" />
+		<property name="area" value="Pune" />
+		<property name="pincode" value="411001" />
+
+		<property name="town" ref="town1" />
+		<property name="taluka" ref="taluka1" />
+		<property name="district" ref="district1" />
+		<property name="state" ref="state1" />
+		<property name="country" ref="country1" />
+
+	</bean>
+
+	<bean id="user1" class="springDemo.demo.entity.User">
+
+		<property name="id" value="1" />
+		<property name="name" value="Parth" />
+		<property name="adhar" value="123456789" />
+		<property name="panno" value="ABCDE1234F" />
+		<property name="mailid" value="parth@gmail.com" />
+		<property name="dob"  value="11/03/2004"></property>
+		<property name="mobileNo" value="9876543210" />
+
+		<property name="role" ref="role1" />
+
+		<property name="address">
+
+			<list>
+
+				<ref bean="address1" />
+				<ref bean="address2" />
+
+			</list>
+
+		</property>
+
+	</bean>
+
+	<bean id="dept1" class="springDemo.demo.entity.Dept">
+
+		<property name="did" value="11" />
+		<property name="name" value="Development" />
+
+	</bean>
+
+	<bean id="company1" class="springDemo.demo.entity.Company">
+
+		<property name="regNo" value="1001" />
+		<property name="name" value="TCS" />
+
+		<property name="address">
+
+			<list>
+
+				<ref bean="address1" />
+				<ref bean="address2" />
+
+			</list>
+
+		</property>
+		
+		    <property name="owner" ref="owner1" />
+
+    <!-- 3. Inject Managers List (Refers to manager1 bean) -->
+    <property name="managers">
+        <list>
+            <ref bean="manager1" />
+        </list>
+    </property>
+
+    <!-- 4. Inject Employees List (Refers to emp1 and emp2 beans) -->
+    <property name="employees">
+        <list>
+            <ref bean="emp1" />
+            <ref bean="emp2" />
+        </list>
+    </property>
+
+   
+    <property name="depts">
+        <list>
+            <ref bean="dept1" />
+        </list>
+    </property>
+
+
+    <property name="types">
+        <list>
+            <ref bean="type1" />
+        </list>
+    </property>
+
+
+	</bean>
+
+	<bean id="emp1" class="springDemo.demo.entity.Employee">
+
+		<property name="id" value="201" />
+		<property name="name" value="Rahul" />
+		<property name="mailid" value="rahul@gmail.com" />
+
+		<property name="company" ref="company1" />
+		<property name="dept" ref="dept1" />
+
+		<property name="address">
+
+			<list>
+
+				<ref bean="address1" />
+
+			</list>
+
+		</property>
+
+	</bean>
+
+	<bean id="emp2" class="springDemo.demo.entity.Employee">
+
+		<property name="id" value="202" />
+		<property name="name" value="Amit" />
+		<property name="mailid" value="amit@gmail.com" />
+
+		<property name="company" ref="company1" />
+		<property name="dept" ref="dept1" />
+
+		<property name="address">
+
+			<list>
+
+				<ref bean="address2" />
+
+			</list>
+
+		</property>
+
+	</bean>
+
+	<bean id="manager1" class="springDemo.demo.entity.Manager">
+
+		<property name="id" value="301" />
+		<property name="name" value="Suresh" />
+		<property name="salary" value="90000" />
+
+		<property name="company" ref="company1" />
+		<property name="dept" ref="dept1" />
+
+		<property name="employees">
+
+			<list>
+
+				<ref bean="emp1" />
+				<ref bean="emp2" />
+
+			</list>
+
+		</property>
+
+		<property name="employeeMap">
+
+			<map>
+
+				<entry key="101" value-ref="emp1" />
+				<entry key="102" value-ref="emp2" />
+
+			</map>
+
+		</property>
+
+	</bean>
+
+	<bean id="owner1" class="springDemo.demo.entity.Owner">
+
+		<property name="id" value="401" />
+		<property name="name" value="Mahesh" />
+
+		<property name="company" ref="company1" />
+
+		<property name="managers">
+
+			<list>
+
+				<ref bean="manager1" />
+
+			</list>
+
+		</property>
+
+	</bean>
+
+	<bean id="type1" class="springDemo.demo.entity.Type">
+
+		<property name="tid" value="1" />
+		<property name="name" value="Electronics" />
+
+	</bean>
+
+	<bean id="category1" class="springDemo.demo.entity.Category">
+
+		<property name="cid" value="1" />
+		<property name="name" value="Electronics" />
+
+	</bean>
+
+	<bean id="subcategory1" class="springDemo.demo.entity.SubCategory">
+
+		<property name="sid" value="1" />
+		<property name="name" value="Mobiles" />
+
+	</bean>
+
+	<bean id="brand1" class="springDemo.demo.entity.Brand">
+
+		<property name="bId" value="1" />
+		<property name="name" value="Samsung" />
+
+	</bean>
+
+	<bean id="product1" class="springDemo.demo.entity.Product">
+
+		<property name="pId" value="501" />
+		<property name="name" value="Laptop" />
+		<property name="price" value="55000" />
+
+		<property name="category" ref="category1" />
+
+		<property name="brand">
+
+			<list>
+
+				<ref bean="brand1" />
+
+			</list>
+
+		</property>
+
+	</bean>
+
+	<bean id="product2" class="springDemo.demo.entity.Product">
+
+		<property name="pId" value="502" />
+		<property name="name" value="Mobile" />
+		<property name="price" value="25000" />
+
+		<property name="category" ref="category1" />
+
+		<property name="brand">
+
+			<list>
+
+				<ref bean="brand1" />
+
+			</list>
+
+		</property>
+
+	</bean>
+
+	<bean id="review1" class="springDemo.demo.entity.ProductReview">
+
+		<property name="prId" value="1" />
+		<property name="review" value="Very Good" />
+
+		<property name="product" ref="product1" />
+
+	</bean>
+
+	<bean id="cod1" class="springDemo.demo.entity.Cod">
+
+		<property name="cid" value="1" />
+		<property name="amount" value="5000" />
+
+		<property name="user" ref="user1" />
+
+	</bean>
+
+	<bean id="upi1" class="springDemo.demo.entity.Upi">
+
+		<property name="uid" value="1" />
+		<property name="amount" value="2500" />
+
+		<property name="user" ref="user1" />
+
+	</bean>
+
+	<bean id="card1" class="springDemo.demo.entity.Card">
+
+		<property name="cid" value="1" />
+		<property name="amount" value="7500" />
+
+		<property name="user" ref="user1" />
+
+	</bean>
+
+	<bean id="payment1" class="springDemo.demo.entity.PaymentMode">
+
+		<property name="pmid" value="701" />
+
+		<property name="cod" ref="cod1" />
+		<property name="upi" ref="upi1" />
+		<property name="card" ref="card1" />
+
+		<property name="status" value="true" />
+
+	</bean>
+
+	<bean id="shipping1" class="springDemo.demo.entity.ShippingDetails">
+
+		<property name="sid" value="801" />
+
+		<property name="user">
+
+			<set>
+
+				<ref bean="user1" />
+
+			</set>
+
+		</property>
+
+	</bean>
+
+	<bean id="tracking1" class="springDemo.demo.entity.Tracking">
+
+		<property name="id" value="901" />
+
+	</bean>
+
+	<bean id="invoice1" class="springDemo.demo.entity.Invoice">
+
+		<property name="iid" value="1001" />
+
+		<property name="products">
+
+			<list>
+
+				<ref bean="product1" />
+				<ref bean="product2" />
+
+			</list>
+
+		</property>
+
+		<property name="paymentmode" ref="payment1" />
+
+		<property name="shippingDetails">
+
+			<set>
+
+				<ref bean="shipping1" />
+
+			</set>
+
+		</property>
+
+		<property name="tracking" ref="tracking1" />
+
+	</bean>
+
+	<bean id="order1" class="springDemo.demo.entity.Order">
+
+		<property name="oId" value="1101" />
+		<property name="name" value="Electronics Order" />
+
+		<property name="products">
+
+			<list>
+
+				<ref bean="product1" />
+				<ref bean="product2" />
+
+			</list>
+
+		</property>
+
+		<property name="paymentmode" ref="payment1" />
+
+		<property name="shippingDetails">
+
+			<set>
+
+				<ref bean="shipping1" />
+
+			</set>
+
+		</property>
+
+		<property name="invoice">
+
+			<set>
+
+				<ref bean="invoice1" />
+
+			</set>
+
+		</property>
+
+		<property name="tracking">
+
+			<set>
+
+				<ref bean="tracking1" />
+
+			</set>
+
+		</property>
+
+	</bean>
+
+	<bean id="query1" class="springDemo.demo.entity.CustomerQuery">
+
+		<property name="id" value="1" />
+
+		<property name="shippingdetails" ref="shipping1" />
+		<property name="invoice" ref="invoice1" />
+
+	</bean>
+
+	<bean id="response1" class="springDemo.demo.entity.CompanyResponse">
+
+		<property name="id" value="1" />
+
+		<property name="msg" value="Your Order is Delivered" />
+
+		<property name="cQuery">
+
+			<set>
+
+				<ref bean="query1" />
+
+			</set>
+
+		</property>
+
+	</bean>
+
+	<bean id="feedback1" class="springDemo.demo.entity.Feedback">
+
+		<property name="id" value="1" />
+
+		<property name="cquery">
+
+			<list>
+
+				<ref bean="query1" />
+
+			</list>
+
+		</property>
+
+		<property name="cResponse">
+
+			<list>
+
+				<ref bean="response1" />
+
+			</list>
+
+		</property>
+
+	</bean>
+
+</beans>

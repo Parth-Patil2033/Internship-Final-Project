@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- <context:component-scan base-package="com.in28minutes.spring.basics"/> -->
+
+    <bean id="sub1" class="springdemo.demo.entity.Subject">
+        <constructor-arg value="11"></constructor-arg>
+        <constructor-arg value="Java"></constructor-arg>
+        <constructor-arg value="ABC"></constructor-arg>
+        
+    </bean>
+    
+     <bean id="sub2" class="springdemo.demo.entity.Subject">
+        <constructor-arg value="12"></constructor-arg>
+        <constructor-arg value="C++"></constructor-arg>
+        <constructor-arg value="PQR"></constructor-arg>
+        
+    </bean>
+    
+     <bean id="sub3" class="springdemo.demo.entity.Subject">
+        <constructor-arg value="13"></constructor-arg>
+        <constructor-arg value="Python"></constructor-arg>
+        <constructor-arg value="MLN"></constructor-arg>
+        
+    </bean>
+    
+    <bean id="sub4" class="springdemo.demo.entity.Subject">
+        <constructor-arg value="14"></constructor-arg>
+        <constructor-arg value="ML"></constructor-arg>
+        <constructor-arg value="JSW"></constructor-arg>
+        
+    </bean>
+    
+    
+     <bean id="stu1" class="springdemo.demo.entity.Student">
+        <constructor-arg value="101"></constructor-arg>
+        <constructor-arg value="Tim"></constructor-arg>
+        <constructor-arg value="Pune"></constructor-arg>
+        <constructor-arg value="91.2"></constructor-arg>
+        
+    </bean>
+    
+     <bean id="stu2" class="springdemo.demo.entity.Student">
+        <constructor-arg value="102"></constructor-arg>
+        <constructor-arg value="Max"></constructor-arg>
+        <constructor-arg value="Satara"></constructor-arg>
+        <constructor-arg value="90.3"></constructor-arg>
+        
+    </bean>
+    
+     <bean id="stu3" class="springdemo.demo.entity.Student">
+        <constructor-arg value="103"></constructor-arg>
+        <constructor-arg value="john"></constructor-arg>
+        <constructor-arg value="karad"></constructor-arg>
+        <constructor-arg value="91"></constructor-arg>
+        
+    </bean>
+    
+     <bean id="stu4" class="springdemo.demo.entity.Student">
+        <constructor-arg value="104"></constructor-arg>
+        <constructor-arg value="David"></constructor-arg>
+        <constructor-arg value="Mumbai"></constructor-arg>
+        <constructor-arg value="93.25"></constructor-arg>
+        
+    </bean>
+    
+     <bean id="stu5" class="springdemo.demo.entity.Student">
+        <constructor-arg value="105"></constructor-arg>
+        <constructor-arg value="Jay"></constructor-arg>
+        <constructor-arg value="Kolhapur"></constructor-arg>
+        <constructor-arg value="94"></constructor-arg>
+        
+    </bean>
+    
+    <bean name = "Te1" class="springdemo.demo.entity.Teacher">
+		<property name="id" value="201"></property>
+		<property name="name" value="Prof. Rajesh Sharma"></property>
+		<property name="city" value="Satara"></property>
+		<property name="salary" value="45000"></property>
+		<property name="subjects">
+		<list>
+			<ref bean="sub1"/>
+			<ref bean="sub2"/>
+		</list>
+			
+		</property>	
+    
+    </bean>
+    
+    <bean name = "Te2" class="springdemo.demo.entity.Teacher">
+		<property name="id" value="202"></property>
+		<property name="name" value="Prof. Alok kadam"></property>
+		<property name="city" value="Pune"></property>
+		<property name="salary" value="50000"></property>
+		<property name="subjects">
+		<list>
+			<ref bean="sub3"/>
+			<ref bean="sub4"/>
+		</list>
+			
+		</property>	
+    
+    </bean>
+    
+     <bean name = "dep1" class="springdemo.demo.entity.Dept">
+		<property name="id" value="151"></property>
+		<property name="name" value="CSE"></property>
+		<property name="building" value="A"></property>
+		<property name="students">
+		<list>
+			<ref bean="stu1"/>
+			<ref bean="stu2"/>
+			<ref bean="stu3"/>
+		</list>		
+		</property>	
+   		 <property name="teachers">
+		<list>
+			<ref bean="Te1"/>
+		</list>			
+		</property>
+    </bean>
+     
+     
+       <bean name = "dep2" class="springdemo.demo.entity.Dept">
+		<property name="id" value="171"></property>
+		<property name="name" value="DS"></property>
+		<property name="building" value="B"></property>
+		<property name="students">
+		<list>
+			<ref bean="stu4"/>
+		    <ref bean="stu5"/>
+		</list>		
+		</property>	
+   		 <property name="teachers">
+		<list>
+			<ref bean="Te2"/>
+		</list>			
+		</property>
+    </bean>
+     
+     
+      <bean name = "coll" class="springdemo.demo.entity.College">
+		<property name="id" value="26"></property>
+		<property name="name" value="KBPCOES"></property>
+		<property name="city" value="Satara"></property>
+		<property name="depts">
+		<list>
+			<ref bean="dep1"/>
+			<ref bean="dep2"/>
+		</list>			
+		</property>	
+    </bean>
+    
+    
+    <bean name = "Pr" class="springdemo.demo.entity.Principal">
+		<property name="id" value="7"></property>
+		<property name="name" value="Dr. Rishabh Pant"></property>
+		<property name="city" value="karad"></property>
+		<property name="salary" value="120000"></property>
+		<property name="college">
+			<ref bean="coll"/>
+		</property>	
+		</bean>
+</beans>
